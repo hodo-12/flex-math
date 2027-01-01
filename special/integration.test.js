@@ -25,7 +25,9 @@ test('lobby differs only by independent SPECIAL, BONUS and KART entry links',()=
   assert.equal(html.split(bonus).length,2);
   const kart='<a id="kartEntry" class="library-entry" href="kart/index.html">♛ PRINCESS KART · 공주 카트라이더 ↗</a>';
   assert.equal(html.split(kart).length,2);
-  assert.equal(gitHash(Buffer.from(html.replace(link,'').replace(bonus,'').replace(kart,''))),'2a204e9d7fd6570182eae80e07b996bbb10531bb');
+  const rush='<a id="rushEntry" class="library-entry" href="rush/index.html">⚡ FLEX RUSH · 위상 레이싱 ↗</a>';
+  assert.equal(html.split(rush).length,2);
+  assert.equal(gitHash(Buffer.from(html.replace(rush,'').replace(link,'').replace(bonus,'').replace(kart,''))),'2a204e9d7fd6570182eae80e07b996bbb10531bb');
 });
 test('both uploaded PNGs retain their original bytes and explicit first/third mapping',()=>{
   assert.equal(gitHash(readFileSync(new URL('./assets/first-face.png',import.meta.url))),'672b28864e4d0d53ad178c2124907635d14b5b70');

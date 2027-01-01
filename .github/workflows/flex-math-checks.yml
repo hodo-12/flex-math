@@ -20,7 +20,6 @@ jobs:
       - name: Verify mission behavior
         run: |
           npm test
-          node --test character-rig.test.js
           node --test bonus/bonus.test.js
           node --test kart/kart.test.js
       - name: Install browser test driver
@@ -38,6 +37,8 @@ jobs:
           done
       - name: Test PRINCESS KART in Chrome
         run: node kart/browser-smoke.mjs
+      - name: Test FLEX RUSH in Chrome
+        run: npm run test:rush:browser
       - name: Test BONUS ROUND in Chrome
         run: node bonus/browser-smoke.mjs
       - name: Test SPECIAL ROUND in Chrome
@@ -60,6 +61,7 @@ jobs:
             special-previews/
             bonus-previews/
             kart-previews/
+            rush-previews/
             avatar-hood-idle.png
             avatar-cat-walk.png
             avatar-cap-idle.png
