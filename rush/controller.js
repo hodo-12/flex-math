@@ -108,7 +108,7 @@ function settings(){
     toggle('motion','카메라와 파티클',motion?'켜짐':'줄이기',motion)+
     toggle('light','그래픽',light?'가벼운 2D':'입체 3D',light)+
     '<details><summary>다른 게임으로 이동</summary><div class="actions">'+
-    '<a href="../special/index.html">격투기장</a><a href="../bonus/index.html">댄스 배틀</a><a href="../kart/index.html">공주 카트</a></div></details>');
+    '<a href="../crown/index.html">왕관 대결</a><a href="../special/index.html">격투기장</a><a href="../bonus/index.html">댄스 배틀</a><a href="../kart/index.html">공주 카트</a></div></details>');
   sheet.querySelector('[data-do=light]').disabled=!ready;
 }
 function locker(){modal('locker','DRIVER CLUB','칭호와 기록',records(profile));}

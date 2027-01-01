@@ -39,6 +39,8 @@ jobs:
         run: node kart/browser-smoke.mjs
       - name: Test FLEX RUSH in Chrome
         run: npm run test:rush:browser
+      - name: Test SPECIAL ROUND Crown in Chrome
+        run: npm run test:crown:browser
       - name: Test BONUS ROUND in Chrome
         run: node bonus/browser-smoke.mjs
       - name: Test SPECIAL ROUND in Chrome
@@ -62,6 +64,7 @@ jobs:
             bonus-previews/
             kart-previews/
             rush-previews/
+            crown-previews/
             avatar-hood-idle.png
             avatar-cat-walk.png
             avatar-cap-idle.png

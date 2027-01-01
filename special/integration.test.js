@@ -17,7 +17,7 @@ test('existing levels, learning, characters and styles retain baseline bytes',()
   };
   for(const [file,sha] of Object.entries(expected))assert.equal(gitHash(readFileSync(new URL('../'+file,import.meta.url))),sha,file);
 });
-test('lobby differs only by independent SPECIAL, BONUS and KART entry links',()=>{
+test('lobby differs only by independent SPECIAL, BONUS, KART, RUSH and CROWN entry links',()=>{
   const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');
   const link='<a id="specialEntry" class="library-entry" href="special/index.html">✦ SPECIAL ROUND · 위상동형 격투기장 ↗</a>';
   assert.equal(html.split(link).length,2);
@@ -27,7 +27,9 @@ test('lobby differs only by independent SPECIAL, BONUS and KART entry links',()=
   assert.equal(html.split(kart).length,2);
   const rush='<a id="rushEntry" class="library-entry" href="rush/index.html">⚡ FLEX RUSH · 위상 레이싱 ↗</a>';
   assert.equal(html.split(rush).length,2);
-  assert.equal(gitHash(Buffer.from(html.replace(rush,'').replace(link,'').replace(bonus,'').replace(kart,''))),'2a204e9d7fd6570182eae80e07b996bbb10531bb');
+  const crown='<a id="crownEntry" class="library-entry" href="crown/index.html">♕ SPECIAL ROUND · 왕관 대결 1–2인 ↗</a>';
+  assert.equal(html.split(crown).length,2);
+  assert.equal(gitHash(Buffer.from(html.replace(crown,'').replace(rush,'').replace(link,'').replace(bonus,'').replace(kart,''))),'2a204e9d7fd6570182eae80e07b996bbb10531bb');
 });
 test('both uploaded PNGs retain their original bytes and explicit first/third mapping',()=>{
   assert.equal(gitHash(readFileSync(new URL('./assets/first-face.png',import.meta.url))),'672b28864e4d0d53ad178c2124907635d14b5b70');

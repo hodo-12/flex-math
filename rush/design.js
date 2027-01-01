@@ -8,6 +8,7 @@ export const modes = {
   practice:{name:'연습',icon:'book',text:'문 앞에서 멈춰요. 힌트를 보고 차선을 고른 뒤 <b>이 문 통과</b>를 눌러 보세요.'}
 };
 const paths = {
+  crown:'M3 6l5 5 4-8 4 8 5-5-2 11H5L3 6zm3 15h12',
   fast:'M4 5l7 7-7 7m9-14 7 7-7 7',back:'M20 12H4m7-7-7 7 7 7',
   gear:'M10 2h4l1 3 3-1 3 4-2 3v2l2 3-3 4-3-1-1 3h-4l-1-3-3 1-3-4 2-3v-2L3 8l3-4 3 1z M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
   close:'M5 5l14 14M19 5 5 19',pause:'M8 5v14m8-14v14',play:'M6 4l13 8-13 8z',

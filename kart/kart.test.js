@@ -10,14 +10,16 @@ import {createDriver} from './driver.js';
 const hash=data=>createHash('sha1').update(`blob ${data.length}\0`).update(data).digest('hex');
 const read=path=>readFileSync(new URL(path,import.meta.url));
 const run=(race,seconds,dt=1/60)=>{for(let t=0;t<seconds-1e-8;t+=dt)race.advance(dt);};
-test('existing runtime, all five original files and exact one-link lobby addition',()=>{
+test('existing runtime, all five original files and exact KART, RUSH and CROWN lobby additions',()=>{
   const baseline=JSON.parse(read('./baseline.json'));
   for(const [file,sha] of Object.entries(baseline))assert.equal(hash(read('../'+file)),sha,file);
   assert.equal(hash(read('./assets/green-face.png')),'9466d967b982d4c7208f99db001cc0276fac9c13');
   const html=read('../index.html').toString(),link='<a id="kartEntry" class="library-entry" href="kart/index.html">♛ PRINCESS KART · 공주 카트라이더 ↗</a>';
   const rush='<a id="rushEntry" class="library-entry" href="rush/index.html">⚡ FLEX RUSH · 위상 레이싱 ↗</a>';
   assert.equal(html.split(rush).length,2);
-  assert.equal(html.split(link).length,2);assert.equal(hash(Buffer.from(html.replace(rush,'').replace(link,''))),'4c31dc563504ea9aa56841ff41dee6665f7d128f');
+  const crown='<a id="crownEntry" class="library-entry" href="crown/index.html">♕ SPECIAL ROUND · 왕관 대결 1–2인 ↗</a>';
+  assert.equal(html.split(crown).length,2);
+  assert.equal(html.split(link).length,2);assert.equal(hash(Buffer.from(html.replace(crown,'').replace(rush,'').replace(link,''))),'4c31dc563504ea9aa56841ff41dee6665f7d128f');
 });
 test('countdown starts everyone together; pause, cooldown, reset and invalid input are safe',()=>{
   const r=new Race(RACERS);assert.equal(r.boost('ruby'),false);assert.equal(r.start(),true);assert.equal(r.start(),false);run(r,2.5);assert.ok(r.racers.every(r=>r.distance===0));

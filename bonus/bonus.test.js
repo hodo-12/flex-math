@@ -20,7 +20,9 @@ test('lobby adds exactly one bonus entrance to the previously deployed page',()=
   assert.equal(html.split(kart).length,2);
   const rush='<a id="rushEntry" class="library-entry" href="rush/index.html">⚡ FLEX RUSH · 위상 레이싱 ↗</a>';
   assert.equal(html.split(rush).length,2);
-  assert.equal(gitHash(Buffer.from(html.replace(rush,'').replace(link,'').replace(kart,''))),'c344aad6d4d9fc84abcff6fb7f679ef0aba83d2f');
+  const crown='<a id="crownEntry" class="library-entry" href="crown/index.html">♕ SPECIAL ROUND · 왕관 대결 1–2인 ↗</a>';
+  assert.equal(html.split(crown).length,2);
+  assert.equal(gitHash(Buffer.from(html.replace(crown,'').replace(rush,'').replace(link,'').replace(kart,''))),'c344aad6d4d9fc84abcff6fb7f679ef0aba83d2f');
 });
 test('every offered choice drives the matching dance winner and one score',()=>{
   for(let index=0;index<rounds.length;index++)for(const id of rounds[index].options){

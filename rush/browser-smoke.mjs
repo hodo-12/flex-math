@@ -37,6 +37,7 @@ try{
   await click('#rushEntry');
   }
   await page.waitForFunction(()=>document.querySelector('#start')?.disabled===false);
+  assert.equal(await $('#crownLink').getAttribute('href'),'../crown/index.html');
   await page.waitForTimeout(850);
   await shot('menu');
   await size(390,844);await shot('mobile');

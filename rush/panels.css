@@ -152,4 +152,15 @@ dialog #sparkles{position:fixed;inset:0;width:100vw;height:100dvh;z-index:-1}
   .launcher{margin-top:-32px}
   #modes button{padding:8px 1px}
 }
+#crownLink{color:var(--gold);font-family:inherit;font-style:normal}
+@media(max-width:480px),(max-height:380px){
+  #crownLink span{display:none}
+  #crownLink{width:38px;padding:0}
+  #menu nav{gap:4px}
+}
+@media(max-width:355px),(max-height:380px) and (max-width:700px){
+  #home .icon{display:none}
+  #menu nav{padding-left:0}
+  #menu .links{gap:4px}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
