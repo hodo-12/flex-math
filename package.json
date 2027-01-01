@@ -3,7 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test mission.test.js character-rig.test.js special/rules.test.js special/integration.test.js",
+    "test": "node --test mission.test.js character-rig.test.js special/rules.test.js special/integration.test.js rush/engine.test.js rush/profile.test.js rush/replay.test.js crown/duel.test.js",
+    "test:crown:browser": "node crown/browser-smoke.mjs",
+    "test:rush:browser": "node rush/browser-smoke.mjs",
     "start": "python3 -m http.server 8080",
     "test:special:browser": "node special/browser-smoke.mjs"
   }

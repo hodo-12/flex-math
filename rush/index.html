@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#191337">
+  <title>FLEX RUSH · 위상 레이싱</title>
+  <link rel="stylesheet" href="./rush.css">
+  <link rel="stylesheet" href="./panels.css">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+<main id="app" data-view="menu">
+  <canvas id="track" aria-hidden="true"></canvas>
+  <div class="shade"></div>
+  <div id="menu">
+    <nav>
+      <div class="links">
+        <a href="../index.html" id="home"><i data-icon="back"></i> FLEX MATH</a>
+        <a href="../crown/index.html" id="crownLink" aria-label="왕관 대결"><i data-icon="crown"></i><span>왕관 대결</span></a>
+      </div>
+      <div class="links">
+        <button id="locker"><i data-icon="medal"></i><span id="level"></span></button>
+        <button id="help" class="tool" aria-label="게임 방법"><i data-icon="book"></i></button>
+        <button id="settings" class="tool" aria-label="설정"><i data-icon="gear"></i></button>
+      </div>
+    </nav>
+    <section class="launcher" aria-label="경기 준비">
+      <h1 aria-label="FLEX RUSH">
+        <svg viewBox="0 0 440 180" aria-hidden="true">
+          <defs>
+            <linearGradient id="l" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".52" stop-color="#fff"/><stop offset=".53" stop-color="#c7efff"/><stop offset="1" stop-color="#67dcff"/></linearGradient>
+            <linearGradient id="r" x2="0" y2="1"><stop stop-color="#ffffab"/><stop offset=".55" stop-color="#ffe54a"/><stop offset="1" stop-color="#ff923a"/></linearGradient>
+            <path id="f" fill-rule="evenodd" d="M0 0H80L75 19H27V31H69L65 48H27V70H0ZM84 0H112V50H156L152 70H84ZM166 0H241L237 18H192V27H232V43H192V52H238V70H166ZM242 0H274L288 19L304 0H335L304 34L337 70H304L288 50L272 70H240L273 34Z"/>
+            <path id="rsh" fill-rule="evenodd" d="M0 0H72L85 12V39L71 51L91 79H56L39 54H29V79H0ZM29 19V36H52L57 32V23L53 19ZM93 0H122V54L127 59H143L148 54V0H177V64L161 79H109L93 64ZM189 14L204 0H273L268 21H221L217 24V30H258L271 41V64L254 79H181L186 58H238L242 55V49H202L189 37ZM280 0H309V29H335V0H364V79H335V50H309V79H280Z"/>
+          </defs>
+          <g transform="translate(58 6) skewX(-14)" stroke-linejoin="round">
+            <g stroke="#1e114d" stroke-width="12" fill="#761fa1"><use href="#f" y="6"/><use href="#rsh" y="88"/></g>
+            <use href="#f" y="4" fill="#29a0ef"/><use href="#f" fill="url(#l)"/>
+            <use href="#rsh" y="86" fill="#ed4a60"/><use href="#rsh" y="80" fill="url(#r)"/>
+            <path fill="#7cfaff" d="M341 8H380L341 21ZM341 29H370L341 38ZM-43 49H-6V60Z"/>
+            <path fill="#fff" d="M357 33Q359 52 378 55Q359 58 357 77Q355 58 336 55Q355 52 357 33"/>
+          </g>
+        </svg>
+      </h1>
+      <div class="modes">
+        <div class="row"><b>레이스 모드</b><span id="best"></span></div>
+        <div id="modes" role="group" aria-label="레이스 모드"></div>
+        <p id="tagline"></p>
+        <button id="start" class="cta" disabled><i data-icon="flag"></i><span>코스 준비 중…</span><i data-icon="fast"></i></button>
+        <div id="loadError" hidden role="alert">트랙을 열지 못했어요. <button id="retry">다시 불러오기</button></div>
+      </div>
+    </section>
+    <section class="garage" aria-label="드라이버 선택">
+      <div class="row"><strong id="driverName"></strong><span id="vehicle"></span></div>
+      <div id="drivers" role="group" aria-label="드라이버"></div>
+    </section>
+  </div>
+  <section id="play" aria-label="레이스" hidden>
+    <div class="hud">
+      <div class="stats panel">
+        <b id="score"></b>
+        <div class="row"><span id="hp"></span><span id="stars"></span></div>
+        <div id="combo"></div>
+      </div>
+      <div id="course" class="panel">
+        <div class="row"><b id="world"></b><span id="racePosition"></span></div>
+        <div class="bar"><span id="distance"></span></div>
+      </div>
+      <div class="tools"><button id="raceSound" class="tool" aria-label="소리"></button><button id="pause" class="tool" aria-label="일시 정지"><i data-icon="pause"></i></button></div>
+    </div>
+    <div id="prompt" class="panel"><span id="reference"></span><div><small>같은 구조의 문으로!</small><b id="model"></b></div><em id="gap"></em></div>
+    <div id="jumpCue" hidden>점프!</div>
+    <div id="feedback" hidden role="status"></div>
+    <div id="controls">
+      <button id="jump" class="action"><i data-icon="jump"></i>점프<kbd>SPACE</kbd></button>
+      <div id="lanes" role="group" aria-label="차선 선택"></div>
+      <button id="boost" class="action"><i data-icon="bolt"></i><span id="energy"></span><kbd>SHIFT</kbd></button>
+    </div>
+    <div id="wait" class="panel" hidden><button id="hint">힌트</button><span id="hintText" hidden></span><button id="confirm" class="cta">이 문 통과 ↵</button></div>
+    <div id="replay" class="panel" hidden>
+      <strong>REPLAY</strong><button id="freeze" aria-label="재생 또는 정지"></button>
+      <input id="scrub" type="range" min="0" step="0.05" value="0" aria-label="다시보기 위치">
+      <button id="speed">1×</button><button id="stop">닫기</button>
+    </div>
+    <div id="countdown" hidden></div>
+  </section>
+  <div id="sparkles" aria-hidden="true"></div>
+  <dialog id="sheet" aria-labelledby="sheetTitle">
+    <div id="sheetBody"></div>
+    <button id="close" class="tool" aria-label="닫기"><i data-icon="close"></i></button>
+  </dialog>
+  <div id="status" role="status" class="sr"></div>
+</main>
+<script type="module" src="./controller.js"></script>
+</body>
+</html>

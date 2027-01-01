@@ -1,0 +1,166 @@
+dialog{color:white;border-radius:26px;border:1px solid #bbbbff70;background:linear-gradient(155deg,#352764,#171532 64%);box-shadow:0 20px 120px #07072199,inset 0 2px #ffffff11;width:min(540px,94vw);max-height:94dvh;overflow:auto;padding:clamp(20px,3vw,34px);overscroll-behavior:contain}
+dialog::backdrop{background:#0c07359e;backdrop-filter:blur(7px)}
+#close{position:absolute;top:15px;right:15px;width:34px;height:34px;border-radius:12px}
+#jumpCue{top:auto;bottom:22%;left:14%;background:#211840;color:#ffeb79;border:2px solid #fff1a2}
+#jump:not(:disabled){border-color:#a9b0ec}
+#play:has(#jumpCue:not([hidden])) #jump{background:#fff480;color:var(--ink)}
+#sheetTitle{font-size:clamp(23px,4vw,32px);letter-spacing:-1px;margin:4px 24px 13px 0}
+.kicker{display:block;color:var(--cyan);font:bold italic 13px/1.2 Arial;letter-spacing:.12em}
+dialog p,details{color:#dad9f6;font-size:14px;line-height:1.65}
+dialog .row,dialog .actions{margin-top:14px}
+dialog button .icon{width:20px;height:20px}
+dialog .actions{flex-wrap:wrap}
+dialog .actions button{flex:auto;font-size:14px;padding:10px 14px}
+.sub,#hint,#replay button{background:#ffffff0c}
+dialog .cta{flex:1}
+dialog .actions .cta{font-size:16px}
+.row .sub{font-size:13px;min-height:38px;padding:7px 13px;border-radius:12px}
+.sub[aria-pressed=true],.pick[aria-pressed=true]{border-color:var(--cyan);color:var(--cyan);background:#6cf3ff12}
+.picks{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:17px 0}
+.pick{display:flex;align-items:start;gap:4px;flex-direction:column;text-align:left;background:#ffffff0c;border:var(--stroke);border-radius:16px;padding:13px;font-size:15px}
+.pick>span{display:flex;gap:8px;align-items:center}
+.pick small{color:#d1ceeb;font-size:12px;font-weight:500;line-height:1.45}
+.pick:disabled{opacity:.63}
+#relics{display:grid;gap:9px;margin-top:20px}
+#relics .pick{padding-left:60px;position:relative;background:linear-gradient(120deg,#6951ae61,#7668cf26)}
+#relics .icon{position:absolute;left:15px;top:17px;width:30px;height:30px;color:var(--gold)}
+details{margin-top:18px;background:#0e0e2b70;border-radius:16px;padding:12px 16px}
+summary{font-weight:800;color:white;cursor:pointer}
+details p,.review{margin-top:12px;font-size:13px;border-top:var(--stroke);padding-top:10px}
+details b,.review b,.how b{color:var(--cyan)}
+.review b.miss{color:#ff96c3}
+.review-play{display:flex;margin-top:8px;font-size:13px;color:var(--gold)}
+.how{display:grid;gap:12px}
+.how p{display:grid;grid-template-columns:70px auto;gap:8px}
+.samples{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pair{display:flex;align-items:center;font-size:12px;gap:6px;border-radius:12px;background:#100d324d;padding:9px 12px;flex-wrap:wrap}
+.pair svg{width:30px;color:var(--gold)}
+.result{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0}
+#total{font-size:48px;color:var(--gold)}
+.result b{display:block;color:var(--cyan);font-size:13px}
+.metrics{display:flex;gap:10px;background:#0a0d2b70;border-radius:16px;padding:14px 6px;text-align:center;margin-bottom:12px}
+.metrics span{flex:1;font-size:12px;color:#c5c7e8}
+.metrics b{display:block;color:white;font-size:19px;margin-top:3px}
+.prize{color:#ffdf7e;font-size:14px;margin:8px 0}
+#copyText{display:block;width:100%;padding:10px;resize:vertical;border-radius:12px;font:inherit;margin-top:12px;min-height:100px;background:#141334;color:white}
+#sparkles{z-index:2}
+dialog #sparkles{position:fixed;inset:0;width:100vw;height:100dvh;z-index:-1}
+@media (max-aspect-ratio:1/1) and (min-height:550px){
+  #menu{grid-template-columns:1fr;grid-template-rows:auto auto minmax(135px,1fr) auto auto;gap:1.3dvh;justify-items:center;padding: max(1.8dvh,env(safe-area-inset-top)) 4vw max(1.8dvh,env(safe-area-inset-bottom))}
+  #menu nav{width:100%}
+  .launcher{display:contents}
+  h1{grid-row:2;margin:0;width:min(67vw,32dvh)}
+  .garage,.modes{margin:0;width:min(100%,470px);border-radius:20px}
+  .garage{grid-row:4;display:flex;justify-content:space-between;align-items:center;gap:6px;padding:11px 14px}
+  .garage .row{gap:2px;flex-direction:column;align-items:start}
+  #vehicle{font-size:10px}
+  #driverName{font-size:13px}
+  #drivers{margin:0;width:69%;max-width:310px}
+  #drivers button,.portrait{border-radius:11px}
+  #drivers [aria-pressed=true]:after{width:15px;height:15px;font-size:11px}
+  .modes{grid-row:5;padding:14px 17px 17px}
+  #modes{margin:10px 0}
+  #modes button{padding:10px 1px;font-size:12px;gap:4px}
+  #modes .icon{width:24px;height:24px}
+  #tagline{font-size:13px;margin:4px 0 10px}
+  #start{min-height:47px;padding:9px 15px}
+  [data-view=menu] .shade{background:linear-gradient(#160d3866,transparent 32%,transparent 54%,#0f0b34cc)}
+}
+@media(max-width:760px),(max-height:620px){
+  #app{--edge:16px}
+  .links,.tools{gap:6px}
+  nav a,.tool,#locker{border-radius:12px;min-height:38px;height:38px;font-size:12px;padding:0 9px;gap:5px}
+  #locker small{display:none}
+  .tool{width:38px}
+  .icon{width:18px;height:18px}
+  #play{--pad:9px;--safe:max(10px,env(safe-area-inset-top))}
+  #course{padding:8px 11px;min-width:146px}
+  #course .row,#racePosition{font-size:11px}
+  .stats{min-width:0;padding:7px 10px}
+  #score,#combo{font-size:16px}
+  .stats .row,.row>span{font-size:11px;gap:4px}
+  #hp{letter-spacing:0}
+  #prompt{top:calc(var(--safe) + 64px);gap:7px;padding:5px 12px}
+  #prompt b{font-size:15px}
+  #prompt small{font-size:11px}
+  #reference{width:39px}
+  #gap{font-size:16px}
+  #lanes kbd,.action kbd{display:none}
+  #lanes button,.action{border-radius:13px;min-height:67px;font-size:12px;padding:5px 2px}
+  #lanes svg{width:30px;height:30px}
+  #lanes{width:67%;gap:5px}
+  #controls{gap:5px;width:97%;bottom:max(2.8vh,env(safe-area-inset-bottom))}
+  .action{width:14%}
+  #wait{gap:7px;bottom:calc(max(3vh,env(safe-area-inset-bottom)) + 83px)}
+  #wait .cta,#hint{font-size:13px;padding:8px}
+  #hintText{font-size:11px}
+  #feedback,#jumpCue{font-size:15px}
+  #replay{gap:7px;padding:7px;font-size:13px}
+  #replay button{padding:7px 9px;border-radius:10px}
+  .picks{gap:6px}
+  .pick{padding:11px;font-size:13px}
+}
+@media(max-width:480px){
+  #course{left:51%;width:41%;min-width:0}
+  #course .row{gap:2px}
+  .stats{padding:4px 7px}
+  #combo{font-size:13px;top:calc(100% + 4px)}
+  .tools{gap:4px}
+  .tools .tool{width:33px;min-height:35px;height:35px}
+  #lanes button{font-size:11px}
+  #wait:has(#hintText:not([hidden])){flex-wrap:wrap;justify-content:center}
+  #hintText{width:100%;order:-1;text-align:center}
+  .pair{gap:4px;font-size:11px;padding:6px}
+  .pair svg{width:24px}
+}
+@media(max-height:700px){
+  .modes{padding:12px 15px 16px}
+  #modes{margin:8px 0}
+  #modes button{padding:7px 2px}
+  #modes .icon{width:21px;height:21px}
+  #tagline{font-size:12px;margin:4px 0 9px}
+  #start{min-height:42px;padding:7px 14px}
+}
+@media(max-height:550px){
+  #menu{grid-template-columns:46% 51%;padding:9px var(--edge) 13px;gap:1% 3%}
+  h1{width:min(40vh,170px);margin:0 auto 6px}
+  .garage{width:min(100%,300px);padding:8px 14px 10px}
+  #drivers{margin-top:7px}
+  #drivers button{width:15%;border-radius:10px}
+  .modes .row,.garage .row{font-size:12px}
+  #driverName{font-size:13px}
+  #modes button{gap:4px;font-size:11px}
+  #modes{gap:4px}
+  .stats{padding:4px 9px}
+  #course{left:16%;translate:0 0;width:28%}
+  #prompt{left:47%;translate:0 0;top:var(--safe);padding:3px 8px}
+  #reference{width:30px}
+  #prompt b,#gap{font-size:13px}
+  #controls{bottom:8px}
+  #lanes{width:62%}
+  #lanes button,.action{min-height:46px;flex-direction:row;gap:4px}
+  #lanes button[aria-pressed=true]:before{top:-12px;height:7px}
+  #lanes svg{width:27px}
+  #wait{bottom:65px;padding:5px}
+  #feedback{top:18%}
+  #jumpCue{top:auto;bottom:65px;font-size:12px;padding:6px 12px}
+  #replay{bottom:6px}
+}
+@media(max-height:380px) and (orientation:landscape){
+  h1{width:32vh}
+  #menu nav{padding-left:48%}
+  .launcher{margin-top:-32px}
+  #modes button{padding:8px 1px}
+}
+#crownLink{color:var(--gold);font-family:inherit;font-style:normal}
+@media(max-width:480px),(max-height:380px){
+  #crownLink span{display:none}
+  #crownLink{width:38px;padding:0}
+  #menu nav{gap:4px}
+}
+@media(max-width:355px),(max-height:380px) and (max-width:700px){
+  #home .icon{display:none}
+  #menu nav{padding-left:0}
+  #menu .links{gap:4px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
